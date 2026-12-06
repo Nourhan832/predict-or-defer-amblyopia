@@ -1,0 +1,69 @@
+GPT CONFIDENCE CORRECTION: SUMMARY
+
+Formula: confidence = (integer majority votes + 1) / (integer valid votes + 2). Every mirrored five-vote split is exactly symmetric; 5-0 and 0-5 are both 6/7. All valid labels came from the preserved response receipts.
+Old outputs preserved; no API calls. RF, ET and LR predictions/cutoffs/control gates and GPT majority labels are unchanged.
+
+PRIMARY GATE: OLD VERSUS CORRECTED
+           setting                         gate  old_accepted  corrected_accepted  old_correct  corrected_correct  old_accuracy  corrected_accuracy  newly_accepted  newly_deferred  retained_accepted  retained_route_changes
+treatment_informed rf+gpt:agreement_one_trusted           135                 135           96                 96      0.711111            0.711111               0               0                135                       0
+     baseline_only rf+gpt:agreement_one_trusted           142                 142          108                108      0.760563            0.760563               0               0                142                       0
+No accepted patients were added/removed and no accepted route changed. The final-regression evaluation sets/routes are identical, so no regression models were refitted. Raw prior predictions were carried forward and checked.
+
+INNER CALIBRATION
+All corrected GPT cutoffs are 6/7. The old thresholds for treatment-informed fold 2 and baseline-only fold 5 were one ULP higher, splitting nominally identical unanimous confidences by class. The same fallback rule now activates for those folds because no corrected confidence cutoff reaches the 75% inner target.
+           setting  outer_fold  old_cutoff  old_accepted_inner  old_inner_accuracy  old_fallback  corrected_cutoff  corrected_accepted_inner  corrected_inner_accuracy  corrected_fallback
+treatment_informed           2    0.857143                  44            0.840909         False          0.857143                        64                  0.734375                True
+     baseline_only           5    0.857143                  44            0.795455         False          0.857143                        65                  0.738462                True
+
+REGENERATED MATCHED COMPARISONS AND UNCERTAINTY
+           setting                         gate  comparator  accepted_each  hybrid_correct  comparator_correct  accuracy_difference_pp  CI95_lower_pp  CI95_upper_pp  CI_includes_zero  bootstrap_replicates
+treatment_informed rf+gpt:agreement_one_trusted          rf            135              96                  99               -2.222222      -7.142857       2.519421              True                 50000
+treatment_informed rf+gpt:agreement_one_trusted extra_trees            135              96                  99               -2.222222      -9.305560       4.722240              True                 50000
+     baseline_only rf+gpt:agreement_one_trusted          rf            142             108                 107                0.704225      -3.463727       4.864199              True                 50000
+     baseline_only rf+gpt:agreement_one_trusted extra_trees            142             108                 102                4.225352      -1.640685      10.221357              True                 50000
+Bootstrap intervals unchanged within 1e-12: True. Normalized shared-range AURC unchanged within 1e-15: True.
+           setting                  method  shared_min_coverage  shared_max_coverage  raw_AURC_shared  normalized_AURC_shared
+treatment_informed                      RF             0.003922             0.690196         0.132044                0.192407
+treatment_informed             Extra Trees             0.003922             0.690196         0.193374                0.281773
+treatment_informed Hybrid joint confidence             0.003922             0.690196         0.159445                0.232335
+     baseline_only                      RF             0.003922             0.690196         0.119799                0.174565
+     baseline_only             Extra Trees             0.003922             0.690196         0.184817                0.269304
+     baseline_only Hybrid joint confidence             0.003922             0.690196         0.139469                0.203226
+
+NON-IMPROVED BRANCH VERSUS NO-CHANGE: PATIENTWISE
+           setting   version  non_improved_patients  exactly_equal_patient_predictions  unequal_patient_predictions  equal_within_1e_12  all_exactly_equal  maximum_absolute_difference
+treatment_informed corrected                     79                                 14                           65                  79              False                 6.661338e-16
+     baseline_only corrected                     80                                 12                           68                  80              False                 1.942890e-16
+Every non-improved prediction equals its own baseline benchmark to 1e-12 logMAR. They are not all bit-for-bit equal: the remaining differences are floating-point scale. This conclusion comes from patientwise comparisons, not equal aggregate errors.
+
+RAW REGRESSION RESULTS
+           setting              group                 method   n  MAE_logMAR  RMSE_logMAR        R2  median_absolute_error_logMAR  route_violations
+treatment_informed            overall May19_fixed_branch_raw 135    0.212863     0.336255  0.140676                      0.136268                 0
+treatment_informed            overall     No_change_baseline 135    0.201667     0.299485  0.318336                      0.120000                56
+treatment_informed   correctly_routed May19_fixed_branch_raw  96    0.134138     0.211449  0.208003                      0.100000                 0
+treatment_informed   correctly_routed     No_change_baseline  96    0.225313     0.330620 -0.936284                      0.120000                32
+treatment_informed incorrectly_routed May19_fixed_branch_raw  39    0.406650     0.530405 -0.063086                      0.305309                 0
+treatment_informed incorrectly_routed     No_change_baseline  39    0.143462     0.203471  0.843556                      0.120000                24
+     baseline_only            overall May19_fixed_branch_raw 142    0.179287     0.261281  0.145523                      0.125002                 0
+     baseline_only            overall     No_change_baseline 142    0.209676     0.306960 -0.179365                      0.170000                62
+     baseline_only   correctly_routed May19_fixed_branch_raw 108    0.131902     0.205017  0.192464                      0.100000                 0
+     baseline_only   correctly_routed     No_change_baseline 108    0.232907     0.335143 -1.157958                      0.180000                41
+     baseline_only incorrectly_routed May19_fixed_branch_raw  34    0.329807     0.389365 -0.040380                      0.261015                 0
+     baseline_only incorrectly_routed     No_change_baseline  34    0.135882     0.191680  0.747866                      0.110000                21
+
+STANDALONE GPT OUTER ACCURACY BY VOTE SPLIT
+           setting  improved_votes  non_improved_votes  majority_votes  predicted_class  confidence  patients  correct  accuracy_percent
+treatment_informed               0                   5               5                0    0.857143        59       49         83.050847
+treatment_informed               1                   4               4                0    0.714286        29       18         62.068966
+treatment_informed               2                   3               3                0    0.571429        52       26         50.000000
+treatment_informed               3                   2               3                1    0.571429        53       25         47.169811
+treatment_informed               4                   1               4                1    0.714286        37       20         54.054054
+treatment_informed               5                   0               5                1    0.857143        25       12         48.000000
+     baseline_only               0                   5               5                0    0.857143        53       44         83.018868
+     baseline_only               1                   4               4                0    0.714286        26       17         65.384615
+     baseline_only               2                   3               3                0    0.571429        63       36         57.142857
+     baseline_only               3                   2               3                1    0.571429        43       23         53.488372
+     baseline_only               4                   1               4                1    0.714286        48       26         54.166667
+     baseline_only               5                   0               5                1    0.857143        22       10         45.454545
+
+Patient-level files are INTERNAL. All data, folds, gate definition and original stages remain preserved. Confidence cutoffs used inner predictions only. Bootstrap intervals describe conditional patient case-mix uncertainty and do not include refitting/calibration/GPT-generation uncertainty.

@@ -1,0 +1,14 @@
+__pycache__/
+*.py
+*.ipynb
+*.ps1
+*.pkl
+*.npz
+*.xlsx
+*.json
+.env
+.DS_Store
+Thumbs.db
+desktop.ini
+_preview.html
+.claude/

@@ -1,0 +1,5 @@
+setting,version,non_improved_patients,exactly_equal_patient_predictions,unequal_patient_predictions,equal_within_1e_12,all_exactly_equal,maximum_absolute_difference
+treatment_informed,old,79,14,65,79,False,6.661338147750939e-16
+treatment_informed,corrected,79,14,65,79,False,6.661338147750939e-16
+baseline_only,old,80,12,68,80,False,1.942890293094024e-16
+baseline_only,corrected,80,12,68,80,False,1.942890293094024e-16

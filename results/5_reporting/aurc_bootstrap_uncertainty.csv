@@ -1,0 +1,13 @@
+setting,quantity,point_estimate,CI95_lower,CI95_upper,replicates,replicates_with_truncated_shared_range,replicates_undefined,CI_includes_zero
+treatment_informed,normalized AURC: RF,0.19240680005202004,0.13207063042376466,0.2648226034148493,50000,21049,0,
+treatment_informed,normalized AURC: Extra Trees,0.2817731831321274,0.19303830970928001,0.3760059096168719,50000,20888,0,
+treatment_informed,normalized AURC: Hybrid joint confidence,0.23233470049817756,0.1639040251515583,0.3100145320518393,50000,35019,0,
+baseline_only,normalized AURC: RF,0.1745645676208769,0.1164691980617021,0.24488229388448504,50000,20911,0,
+baseline_only,normalized AURC: Extra Trees,0.2693043576404685,0.18228184725820704,0.35845095121894477,50000,20643,0,
+baseline_only,normalized AURC: Hybrid joint confidence,0.2032256052437484,0.1385663078400293,0.2804783969905279,50000,20966,0,
+treatment_informed,normalized AURC difference: Hybrid joint confidence minus RF,0.039927900446157516,0.005538967027000206,0.0724790268897041,50000,35019,0,False
+treatment_informed,normalized AURC difference: Hybrid joint confidence minus Extra Trees,-0.04943848263394984,-0.12935943925907048,0.029942860200323124,50000,35019,0,True
+treatment_informed,normalized AURC difference: Extra Trees minus RF,0.08936638308010736,0.022418751442546223,0.15455156140972084,50000,21049,0,False
+baseline_only,normalized AURC difference: Hybrid joint confidence minus RF,0.028661037622871477,0.0003977240911948025,0.05828242434416059,50000,20966,0,False
+baseline_only,normalized AURC difference: Hybrid joint confidence minus Extra Trees,-0.06607875239672012,-0.13321964295185004,0.006248585431740563,50000,20966,0,True
+baseline_only,normalized AURC difference: Extra Trees minus RF,0.0947397900195916,0.03272009673858529,0.15263796726197523,50000,20911,0,False

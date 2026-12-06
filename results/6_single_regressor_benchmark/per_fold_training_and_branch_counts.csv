@@ -1,0 +1,11 @@
+setting,outer_fold,n_features,training_patients,training_observed_improved,training_observed_non_improved,evaluated_accepted,evaluated_predicted_improved,evaluated_predicted_non_improved,evaluated_correctly_routed
+treatment_informed,1,8,204,83,121,25,13,12,17
+treatment_informed,2,8,204,83,121,31,13,18,20
+treatment_informed,3,8,204,83,121,32,14,18,23
+treatment_informed,4,8,204,83,121,23,9,14,19
+treatment_informed,5,8,204,84,120,24,7,17,17
+baseline_only,1,7,204,83,121,32,13,19,26
+baseline_only,2,7,204,83,121,32,12,20,24
+baseline_only,3,7,204,83,121,30,15,15,21
+baseline_only,4,7,204,83,121,22,13,9,17
+baseline_only,5,7,204,84,120,26,9,17,20

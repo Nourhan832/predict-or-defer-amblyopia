@@ -1,0 +1,13 @@
+setting,gate,acceptance_rule_mismatches,accepted_prediction_equals_shared_prediction
+treatment_informed,rf+extra_trees:agreement_one_trusted,0,True
+treatment_informed,rf+extra_trees:agreement_only_reference,0,True
+treatment_informed,rf+gpt:agreement_one_trusted,0,True
+treatment_informed,rf+gpt:agreement_only_reference,0,True
+treatment_informed,rf+logistic_regression:agreement_one_trusted,0,True
+treatment_informed,rf+logistic_regression:agreement_only_reference,0,True
+baseline_only,rf+extra_trees:agreement_one_trusted,0,True
+baseline_only,rf+extra_trees:agreement_only_reference,0,True
+baseline_only,rf+gpt:agreement_one_trusted,0,True
+baseline_only,rf+gpt:agreement_only_reference,0,True
+baseline_only,rf+logistic_regression:agreement_one_trusted,0,True
+baseline_only,rf+logistic_regression:agreement_only_reference,0,True

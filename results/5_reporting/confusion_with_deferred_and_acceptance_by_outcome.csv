@@ -1,0 +1,57 @@
+setting,strategy,family,observed_outcome,patients,predicted_improved,predicted_not_improved,deferred,acceptance_rate,accuracy_among_accepted
+treatment_informed,rf alone (all patients),single_model_all,observed_improved,104,61,43,0,1.0,0.5865384615384616
+treatment_informed,rf alone (all patients),single_model_all,observed_not_improved,151,49,102,0,1.0,0.6754966887417219
+treatment_informed,rf alone (conf >= inner cutoff),single_model_thresholded,observed_improved,104,43,19,42,0.5961538461538461,0.6935483870967742
+treatment_informed,rf alone (conf >= inner cutoff),single_model_thresholded,observed_not_improved,151,27,64,60,0.6026490066225165,0.7032967032967034
+treatment_informed,gpt alone (all patients),single_model_all,observed_improved,104,57,47,0,1.0,0.5480769230769231
+treatment_informed,gpt alone (all patients),single_model_all,observed_not_improved,151,58,93,0,1.0,0.6158940397350994
+treatment_informed,gpt alone (conf >= inner cutoff),single_model_thresholded,observed_improved,104,12,10,82,0.21153846153846154,0.5454545454545454
+treatment_informed,gpt alone (conf >= inner cutoff),single_model_thresholded,observed_not_improved,151,13,49,89,0.4105960264900662,0.7903225806451613
+treatment_informed,extra_trees alone (all patients),single_model_all,observed_improved,104,67,37,0,1.0,0.6442307692307693
+treatment_informed,extra_trees alone (all patients),single_model_all,observed_not_improved,151,52,99,0,1.0,0.6556291390728477
+treatment_informed,extra_trees alone (conf >= inner cutoff),single_model_thresholded,observed_improved,104,28,16,60,0.4230769230769231,0.6363636363636364
+treatment_informed,extra_trees alone (conf >= inner cutoff),single_model_thresholded,observed_not_improved,151,20,57,74,0.5099337748344371,0.7402597402597403
+treatment_informed,logistic_regression alone (all patients),single_model_all,observed_improved,104,61,43,0,1.0,0.5865384615384616
+treatment_informed,logistic_regression alone (all patients),single_model_all,observed_not_improved,151,54,97,0,1.0,0.6423841059602649
+treatment_informed,logistic_regression alone (conf >= inner cutoff),single_model_thresholded,observed_improved,104,31,7,66,0.36538461538461536,0.8157894736842105
+treatment_informed,logistic_regression alone (conf >= inner cutoff),single_model_thresholded,observed_not_improved,151,16,51,84,0.44370860927152317,0.7611940298507462
+treatment_informed,rf+extra_trees:agreement_one_trusted,gate_control,observed_improved,104,42,20,42,0.5961538461538461,0.6774193548387096
+treatment_informed,rf+extra_trees:agreement_one_trusted,gate_control,observed_not_improved,151,30,69,52,0.6556291390728477,0.696969696969697
+treatment_informed,rf+extra_trees:agreement_only_reference,gate_control,observed_improved,104,53,29,22,0.7884615384615384,0.6463414634146342
+treatment_informed,rf+extra_trees:agreement_only_reference,gate_control,observed_not_improved,151,37,87,27,0.8211920529801324,0.7016129032258065
+treatment_informed,rf+gpt:agreement_one_trusted,gate_primary,observed_improved,104,32,15,57,0.4519230769230769,0.6808510638297872
+treatment_informed,rf+gpt:agreement_one_trusted,gate_primary,observed_not_improved,151,24,64,63,0.5827814569536424,0.7272727272727273
+treatment_informed,rf+gpt:agreement_only_reference,gate_control,observed_improved,104,41,27,36,0.6538461538461539,0.6029411764705882
+treatment_informed,rf+gpt:agreement_only_reference,gate_control,observed_not_improved,151,32,76,43,0.7152317880794702,0.7037037037037037
+treatment_informed,rf+logistic_regression:agreement_one_trusted,gate_control,observed_improved,104,44,21,39,0.625,0.676923076923077
+treatment_informed,rf+logistic_regression:agreement_one_trusted,gate_control,observed_not_improved,151,28,69,54,0.6423841059602649,0.711340206185567
+treatment_informed,rf+logistic_regression:agreement_only_reference,gate_control,observed_improved,104,56,38,10,0.9038461538461539,0.5957446808510638
+treatment_informed,rf+logistic_regression:agreement_only_reference,gate_control,observed_not_improved,151,40,88,23,0.847682119205298,0.6875
+baseline_only,rf alone (all patients),single_model_all,observed_improved,104,63,41,0,1.0,0.6057692307692307
+baseline_only,rf alone (all patients),single_model_all,observed_not_improved,151,53,98,0,1.0,0.6490066225165563
+baseline_only,rf alone (conf >= inner cutoff),single_model_thresholded,observed_improved,104,49,14,41,0.6057692307692307,0.7777777777777778
+baseline_only,rf alone (conf >= inner cutoff),single_model_thresholded,observed_not_improved,151,24,69,58,0.6158940397350994,0.7419354838709677
+baseline_only,gpt alone (all patients),single_model_all,observed_improved,104,59,45,0,1.0,0.5673076923076923
+baseline_only,gpt alone (all patients),single_model_all,observed_not_improved,151,54,97,0,1.0,0.6423841059602649
+baseline_only,gpt alone (conf >= inner cutoff),single_model_thresholded,observed_improved,104,10,9,85,0.18269230769230768,0.5263157894736842
+baseline_only,gpt alone (conf >= inner cutoff),single_model_thresholded,observed_not_improved,151,12,44,95,0.3708609271523179,0.7857142857142857
+baseline_only,extra_trees alone (all patients),single_model_all,observed_improved,104,67,37,0,1.0,0.6442307692307693
+baseline_only,extra_trees alone (all patients),single_model_all,observed_not_improved,151,47,104,0,1.0,0.6887417218543046
+baseline_only,extra_trees alone (conf >= inner cutoff),single_model_thresholded,observed_improved,104,30,18,56,0.46153846153846156,0.625
+baseline_only,extra_trees alone (conf >= inner cutoff),single_model_thresholded,observed_not_improved,151,20,58,73,0.5165562913907285,0.7435897435897436
+baseline_only,logistic_regression alone (all patients),single_model_all,observed_improved,104,62,42,0,1.0,0.5961538461538461
+baseline_only,logistic_regression alone (all patients),single_model_all,observed_not_improved,151,54,97,0,1.0,0.6423841059602649
+baseline_only,logistic_regression alone (conf >= inner cutoff),single_model_thresholded,observed_improved,104,35,12,57,0.4519230769230769,0.7446808510638298
+baseline_only,logistic_regression alone (conf >= inner cutoff),single_model_thresholded,observed_not_improved,151,19,57,75,0.5033112582781457,0.75
+baseline_only,rf+extra_trees:agreement_one_trusted,gate_control,observed_improved,104,44,22,38,0.6346153846153846,0.6666666666666666
+baseline_only,rf+extra_trees:agreement_one_trusted,gate_control,observed_not_improved,151,29,72,50,0.6688741721854304,0.7128712871287128
+baseline_only,rf+extra_trees:agreement_only_reference,gate_control,observed_improved,104,56,30,18,0.8269230769230769,0.6511627906976745
+baseline_only,rf+extra_trees:agreement_only_reference,gate_control,observed_not_improved,151,38,89,24,0.8410596026490066,0.7007874015748031
+baseline_only,rf+gpt:agreement_one_trusted,gate_primary,observed_improved,104,41,13,50,0.5192307692307693,0.7592592592592593
+baseline_only,rf+gpt:agreement_one_trusted,gate_primary,observed_not_improved,151,21,67,63,0.5827814569536424,0.7613636363636364
+baseline_only,rf+gpt:agreement_only_reference,gate_control,observed_improved,104,47,29,28,0.7307692307692307,0.618421052631579
+baseline_only,rf+gpt:agreement_only_reference,gate_control,observed_not_improved,151,38,82,31,0.7947019867549668,0.6833333333333333
+baseline_only,rf+logistic_regression:agreement_one_trusted,gate_control,observed_improved,104,50,18,36,0.6538461538461539,0.7352941176470589
+baseline_only,rf+logistic_regression:agreement_one_trusted,gate_control,observed_not_improved,151,27,71,53,0.6490066225165563,0.7244897959183674
+baseline_only,rf+logistic_regression:agreement_only_reference,gate_control,observed_improved,104,59,38,7,0.9326923076923077,0.6082474226804123
+baseline_only,rf+logistic_regression:agreement_only_reference,gate_control,observed_not_improved,151,43,87,21,0.8609271523178808,0.6692307692307692

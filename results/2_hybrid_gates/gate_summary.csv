@@ -1,0 +1,13 @@
+setting,gate,patients,accepted,correct,coverage,accepted_accuracy
+treatment_informed,rf+gpt:agreement_one_trusted,255,135,96,0.5294117647058824,0.7111111111111111
+treatment_informed,rf+gpt:agreement_only_reference,255,176,117,0.6901960784313725,0.6647727272727273
+treatment_informed,rf+logistic_regression:agreement_one_trusted,255,162,113,0.6352941176470588,0.6975308641975309
+treatment_informed,rf+logistic_regression:agreement_only_reference,255,222,144,0.8705882352941177,0.6486486486486487
+treatment_informed,rf+extra_trees:agreement_one_trusted,255,161,111,0.6313725490196078,0.6894409937888198
+treatment_informed,rf+extra_trees:agreement_only_reference,255,206,140,0.807843137254902,0.6796116504854369
+baseline_only,rf+gpt:agreement_one_trusted,255,142,108,0.5568627450980392,0.7605633802816901
+baseline_only,rf+gpt:agreement_only_reference,255,196,129,0.7686274509803922,0.6581632653061225
+baseline_only,rf+logistic_regression:agreement_one_trusted,255,166,121,0.6509803921568628,0.7289156626506024
+baseline_only,rf+logistic_regression:agreement_only_reference,255,227,146,0.8901960784313725,0.6431718061674009
+baseline_only,rf+extra_trees:agreement_one_trusted,255,167,116,0.6549019607843137,0.6946107784431138
+baseline_only,rf+extra_trees:agreement_only_reference,255,213,145,0.8352941176470589,0.6807511737089202
