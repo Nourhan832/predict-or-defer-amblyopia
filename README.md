@@ -18,10 +18,10 @@ outcome.
 
 It contains **aggregate results and figures only**:
 
-- ❌ no source code
-- ❌ no trained models
-- ❌ no patient-level records, identifiers or per-patient predictions
-- ✅ summary tables (CSV), per-fold aggregates, and figures for the 255-patient revision
+**Included:** summary tables (CSV), per-fold aggregates, and figures for the 255-patient revision.
+
+**Not included:** source code, trained models, and patient-level records, identifiers or
+per-patient predictions.
 
 Every result shown in this README can be checked against the CSV files below.
 

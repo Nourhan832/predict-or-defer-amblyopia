@@ -10,9 +10,9 @@
       <circle cx="1" cy="1" r="1" fill="#c9d3dd"/>
     </pattern>
     <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0f8b8d" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#0f8b8d" stop-opacity="0.07"/>
-      <stop offset="100%" stop-color="#0f8b8d" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#840132" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#840132" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#840132" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="shimmer" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
@@ -94,10 +94,10 @@
   <!-- coverage bar -->
   <rect x="48" y="214" width="380" height="6" rx="3" fill="#e6ebf0"/>
   <g clip-path="url(#barClip)">
-    <rect x="48" y="214" width="0" height="6" fill="#0f8b8d">
+    <rect x="48" y="214" width="0" height="6" fill="#840132">
       <animate attributeName="width" values="0;211.7" dur="1.4s" begin="0.4s" fill="freeze" calcMode="spline" keySplines="0.2 0.7 0.3 1"/>
     </rect>
-    <rect x="259.7" y="214" width="0" height="6" fill="#d98a1f">
+    <rect x="259.7" y="214" width="0" height="6" fill="#c97a96">
       <animate attributeName="width" values="0;168.3" dur="1.1s" begin="1.8s" fill="freeze" calcMode="spline" keySplines="0.2 0.7 0.3 1"/>
     </rect>
     <rect x="-40" y="214" width="60" height="6" fill="url(#shimmer)">
@@ -107,9 +107,9 @@
 
   <!-- KPIs -->
   <g class="sans" font-size="22" font-weight="700">
-    <text x="48" y="252" fill="#0f8b8d">55.7%</text>
+    <text x="48" y="252" fill="#840132">55.7%</text>
     <text x="170" y="252" fill="#1f2a37">76.1%</text>
-    <text x="330" y="252" fill="#d98a1f">44.3%</text>
+    <text x="330" y="252" fill="#c97a96">44.3%</text>
   </g>
   <g class="mono" font-size="9" letter-spacing="1.2" fill="#6b7a8c">
     <text x="48" y="270">COVERAGE</text>
@@ -122,7 +122,7 @@
   <g>
     <path d="M502 116 Q528 92 554 116 Q528 140 502 116 Z" fill="#ffffff" stroke="#9aa8b6" stroke-width="1.4"/>
     <g clip-path="url(#eyeL)">
-      <circle cx="528" cy="116" r="10" fill="#0f8b8d" opacity="0.85"/>
+      <circle cx="528" cy="116" r="10" fill="#840132" opacity="0.85"/>
       <circle cx="528" cy="116" r="4" fill="#1f2a37"/>
       <circle cx="531" cy="113" r="1.6" fill="#ffffff"/>
     </g>
@@ -130,7 +130,7 @@
   <g class="wink">
     <path d="M572 116 Q598 92 624 116 Q598 140 572 116 Z" fill="#ffffff" stroke="#9aa8b6" stroke-width="1.4"/>
     <g clip-path="url(#eyeR)">
-      <circle cx="593" cy="116" r="10" fill="#0f8b8d" opacity="0.45">
+      <circle cx="593" cy="116" r="10" fill="#840132" opacity="0.45">
         <animate attributeName="opacity" values="0.45;0.45;0.95;0.95;0.45;0.45" keyTimes="0;0.14;0.24;0.88;0.96;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
       </circle>
       <circle cx="593" cy="116" r="4" fill="#1f2a37"/>
@@ -138,7 +138,7 @@
     </g>
   </g>
   <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.16;0.21;0.88;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
-    <circle cx="598" cy="116" r="31" fill="none" stroke="#0f8b8d" stroke-width="1.4" class="pulse"/>
+    <circle cx="598" cy="116" r="31" fill="none" stroke="#840132" stroke-width="1.4" class="pulse"/>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.02;0.08;0.9;0.98;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
@@ -146,15 +146,15 @@
       <animateTransform attributeName="transform" type="translate" values="0 -60;0 -60;0 4;0 0;0 0;0 -30;0 -60" keyTimes="0;0.02;0.12;0.16;0.9;0.98;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
       <g transform="rotate(-8 528 116)">
         <ellipse cx="530" cy="120" rx="33" ry="22" fill="#1f2a37" opacity="0.12" filter="url(#soft)"/>
-        <ellipse cx="528" cy="116" rx="33" ry="22" fill="#f3e8d6" stroke="#d4c2a0" stroke-width="1.2"/>
-        <ellipse cx="528" cy="116" rx="24" ry="15" fill="#ead9bd"/>
-        <ellipse cx="528" cy="116" rx="29" ry="19" fill="none" stroke="#d4c2a0" stroke-width="1" stroke-dasharray="1.5 3"/>
+        <ellipse cx="528" cy="116" rx="33" ry="22" fill="#f6e9ee" stroke="#dcb3c4" stroke-width="1.2"/>
+        <ellipse cx="528" cy="116" rx="24" ry="15" fill="#ead1db"/>
+        <ellipse cx="528" cy="116" rx="29" ry="19" fill="none" stroke="#dcb3c4" stroke-width="1" stroke-dasharray="1.5 3"/>
       </g>
     </g>
   </g>
   <g class="mono" font-size="8" letter-spacing="1" text-anchor="middle">
     <text x="528" y="152" fill="#6b7a8c">FELLOW</text>
-    <text x="598" y="152" fill="#c0405e">AMBLYOPIC</text>
+    <text x="598" y="152" fill="#a8325e">AMBLYOPIC</text>
   </g>
   <g class="sans" font-weight="700" text-anchor="middle" fill="#1f2a37">
     <rect x="504" y="160" width="48" height="30" rx="4" fill="#ffffff" stroke="#d5dce3"/>
@@ -172,7 +172,7 @@
   <!-- ============ 02 · PATCHING: hours/day + weeks ============ -->
   <circle cx="708" cy="116" r="22" fill="#ffffff" stroke="#e6ebf0" stroke-width="3"/>
   <g stroke="#b5c1cd" stroke-width="1"><line x1="708" y1="101" x2="708" y2="98"/><line x1="715.5" y1="103.0096" x2="717" y2="100.4115"/><line x1="720.9904" y1="108.5" x2="723.5885" y2="107"/><line x1="723" y1="116" x2="726" y2="116"/><line x1="720.9904" y1="123.5" x2="723.5885" y2="125"/><line x1="715.5" y1="128.9904" x2="717" y2="131.5885"/><line x1="708" y1="131" x2="708" y2="134"/><line x1="700.5" y1="128.9904" x2="699" y2="131.5885"/><line x1="695.0096" y1="123.5" x2="692.4115" y2="125"/><line x1="693" y1="116" x2="690" y2="116"/><line x1="695.0096" y1="108.5" x2="692.4115" y2="107"/><line x1="700.5" y1="103.0096" x2="699" y2="100.4115"/></g>
-  <circle cx="708" cy="116" r="22" fill="none" stroke="#0f8b8d" stroke-width="3" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="138.2" transform="rotate(-90 708 116)">
+  <circle cx="708" cy="116" r="22" fill="none" stroke="#840132" stroke-width="3" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="138.2" transform="rotate(-90 708 116)">
     <animate attributeName="stroke-dashoffset" values="138.2;138.2;92.1;92.1;138.2;138.2" keyTimes="0;0.14;0.32;0.9;0.97;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
   </circle>
   <line x1="708" y1="116" x2="708" y2="101" stroke="#1f2a37" stroke-width="1.6" stroke-linecap="round">
@@ -180,7 +180,7 @@
   </line>
   <circle cx="708" cy="116" r="2.2" fill="#1f2a37"/>
   <text x="708" y="152" class="mono" font-size="8" letter-spacing="1" text-anchor="middle" fill="#6b7a8c">HOURS / DAY</text>
-  <g><rect x="661" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="661" y="163" width="6" height="10" rx="1.2" fill="#0f8b8d" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.16;0.19;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect><rect x="669" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="669" y="163" width="6" height="10" rx="1.2" fill="#0f8b8d" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.174;0.204;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect><rect x="677" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="677" y="163" width="6" height="10" rx="1.2" fill="#0f8b8d" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.188;0.218;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect><rect x="685" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="685" y="163" width="6" height="10" rx="1.2" fill="#0f8b8d" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.202;0.232;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect><rect x="693" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="693" y="163" width="6" height="10" rx="1.2" fill="#0f8b8d" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.216;0.246;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect><rect x="701" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="701" y="163" width="6" height="10" rx="1.2" fill="#0f8b8d" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.23;0.26;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect><rect x="709" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="709" y="163" width="6" height="10" rx="1.2" fill="#0f8b8d" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.244;0.274;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect><rect x="717" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="717" y="163" width="6" height="10" rx="1.2" fill="#0f8b8d" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.258;0.288;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect><rect x="725" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="725" y="163" width="6" height="10" rx="1.2" fill="#0f8b8d" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.272;0.302;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect><rect x="733" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="733" y="163" width="6" height="10" rx="1.2" fill="#0f8b8d" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.286;0.316;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect><rect x="741" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="741" y="163" width="6" height="10" rx="1.2" fill="#0f8b8d" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3;0.33;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect><rect x="749" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="749" y="163" width="6" height="10" rx="1.2" fill="#0f8b8d" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.314;0.344;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect></g>
+  <g><rect x="661" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="661" y="163" width="6" height="10" rx="1.2" fill="#840132" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.16;0.19;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect><rect x="669" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="669" y="163" width="6" height="10" rx="1.2" fill="#840132" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.174;0.204;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect><rect x="677" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="677" y="163" width="6" height="10" rx="1.2" fill="#840132" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.188;0.218;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect><rect x="685" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="685" y="163" width="6" height="10" rx="1.2" fill="#840132" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.202;0.232;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect><rect x="693" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="693" y="163" width="6" height="10" rx="1.2" fill="#840132" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.216;0.246;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect><rect x="701" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="701" y="163" width="6" height="10" rx="1.2" fill="#840132" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.23;0.26;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect><rect x="709" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="709" y="163" width="6" height="10" rx="1.2" fill="#840132" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.244;0.274;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect><rect x="717" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="717" y="163" width="6" height="10" rx="1.2" fill="#840132" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.258;0.288;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect><rect x="725" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="725" y="163" width="6" height="10" rx="1.2" fill="#840132" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.272;0.302;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect><rect x="733" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="733" y="163" width="6" height="10" rx="1.2" fill="#840132" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.286;0.316;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect><rect x="741" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="741" y="163" width="6" height="10" rx="1.2" fill="#840132" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3;0.33;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect><rect x="749" y="163" width="6" height="10" rx="1.2" fill="#e6ebf0"/><rect x="749" y="163" width="6" height="10" rx="1.2" fill="#840132" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.314;0.344;0.9;0.93;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect></g>
   <text x="708" y="184" class="mono" font-size="8" letter-spacing="1" text-anchor="middle" fill="#6b7a8c">WEEKS</text>
   <text x="708" y="214" class="mono" font-size="9" letter-spacing="1.2" text-anchor="middle" fill="#6b7a8c">TREATMENT</text>
   <text x="708" y="234" class="sans" font-size="16" font-weight="700" text-anchor="middle" fill="#1f2a37">Patching</text>
@@ -193,59 +193,59 @@
     <path id="c3" d="M840 134 L840 150"/>
     <path id="c4" d="M866 176 C900 176 910 175 944 175"/>
   </g>
-  <circle r="3" fill="#0f8b8d" opacity="0"><animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.1;0.18;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"><mpath xlink:href="#c1"/></animateMotion><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1;0.11;0.17;0.18;1" dur="5s" repeatCount="indefinite"/></circle>
-  <circle r="3" fill="#0f8b8d" opacity="0"><animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.24;0.31;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"><mpath xlink:href="#c2a"/></animateMotion><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.24;0.25;0.3;0.31;1" dur="5s" repeatCount="indefinite"/></circle>
-  <circle r="3" fill="#0f8b8d" opacity="0"><animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.24;0.31;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"><mpath xlink:href="#c2b"/></animateMotion><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.24;0.25;0.3;0.31;1" dur="5s" repeatCount="indefinite"/></circle>
+  <circle r="3" fill="#840132" opacity="0"><animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.1;0.18;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"><mpath xlink:href="#c1"/></animateMotion><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1;0.11;0.17;0.18;1" dur="5s" repeatCount="indefinite"/></circle>
+  <circle r="3" fill="#840132" opacity="0"><animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.24;0.31;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"><mpath xlink:href="#c2a"/></animateMotion><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.24;0.25;0.3;0.31;1" dur="5s" repeatCount="indefinite"/></circle>
+  <circle r="3" fill="#840132" opacity="0"><animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.24;0.31;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"><mpath xlink:href="#c2b"/></animateMotion><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.24;0.25;0.3;0.31;1" dur="5s" repeatCount="indefinite"/></circle>
   <circle r="2.6" fill="#3d4b5c" opacity="0"><animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.4;0.46;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"><mpath xlink:href="#c3"/></animateMotion><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4;0.41;0.45;0.46;1" dur="5s" repeatCount="indefinite"/></circle>
-  <circle r="3.2" fill="#0f8b8d" opacity="0"><animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.48;0.54;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"><mpath xlink:href="#c4"/></animateMotion><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.48;0.49;0.53;0.54;1" dur="5s" repeatCount="indefinite"/><animate attributeName="fill" values="#0f8b8d;#5b6b7d;#d98a1f" keyTimes="0;0.3333;0.6667" dur="15s" calcMode="discrete" repeatCount="indefinite"/></circle>
+  <circle r="3.2" fill="#840132" opacity="0"><animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.48;0.54;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"><mpath xlink:href="#c4"/></animateMotion><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.48;0.49;0.53;0.54;1" dur="5s" repeatCount="indefinite"/><animate attributeName="fill" values="#840132;#5b6b7d;#c97a96" keyTimes="0;0.3333;0.6667" dur="15s" calcMode="discrete" repeatCount="indefinite"/></circle>
 
   <!-- ============ 03 · RF + GPT: vote, agreement gate ============ -->
   <g>
     <rect x="782" y="82" width="116" height="22" rx="5" fill="#ffffff" stroke="#d5dce3"/>
     <rect x="782" y="112" width="116" height="22" rx="5" fill="#ffffff" stroke="#d5dce3"/>
-    <rect x="782" y="82" width="3" height="22" rx="1.5" fill="#0f8b8d"/>
-    <rect x="782" y="112" width="3" height="22" rx="1.5" fill="#6a72c9"/>
+    <rect x="782" y="82" width="3" height="22" rx="1.5" fill="#840132"/>
+    <rect x="782" y="112" width="3" height="22" rx="1.5" fill="#a8325e"/>
     <text x="791" y="96.5" class="mono" font-size="9" font-weight="700" fill="#1f2a37">RF</text>
-    <text x="791" y="126.5" class="mono" font-size="9" font-weight="700" fill="#6a72c9">GPT</text>
+    <text x="791" y="126.5" class="mono" font-size="9" font-weight="700" fill="#a8325e">GPT</text>
   </g>
   <g opacity="1"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.29;0.32;0.96;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
     <circle cx="872" cy="93" r="1.6" fill="#9aa8b6" class="blink" style="animation-delay:0.0s"/><circle cx="878" cy="93" r="1.6" fill="#9aa8b6" class="blink" style="animation-delay:0.2s"/><circle cx="884" cy="93" r="1.6" fill="#9aa8b6" class="blink" style="animation-delay:0.4s"/><circle cx="872" cy="123" r="1.6" fill="#9aa8b6" class="blink" style="animation-delay:0.0s"/><circle cx="878" cy="123" r="1.6" fill="#9aa8b6" class="blink" style="animation-delay:0.2s"/><circle cx="884" cy="123" r="1.6" fill="#9aa8b6" class="blink" style="animation-delay:0.4s"/>
   </g>
-  <g class="mono" font-size="8.5" font-weight="700" text-anchor="end"><text x="890" y="96.5" fill="#0f8b8d" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1067;0.1233;0.3067;0.3233;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>IMPROVE</text><text x="890" y="126.5" fill="#0f8b8d" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1267;0.1433;0.3067;0.3233;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>IMPROVE</text></g>
+  <g class="mono" font-size="8.5" font-weight="700" text-anchor="end"><text x="890" y="96.5" fill="#840132" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1067;0.1233;0.3067;0.3233;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>IMPROVE</text><text x="890" y="126.5" fill="#840132" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1267;0.1433;0.3067;0.3233;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>IMPROVE</text></g>
   <g class="mono" font-size="8.5" font-weight="700" text-anchor="end"><text x="890" y="96.5" fill="#5b6b7d" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.44;0.4567;0.64;0.6567;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>NO CHANGE</text><text x="890" y="126.5" fill="#5b6b7d" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.46;0.4767;0.64;0.6567;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>NO CHANGE</text></g>
-  <g class="mono" font-size="8.5" font-weight="700" text-anchor="end"><text x="890" y="96.5" fill="#0f8b8d" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7733;0.79;0.9733;0.99;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>IMPROVE</text><text x="890" y="126.5" fill="#5b6b7d" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7933;0.81;0.9733;0.99;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>NO CHANGE</text></g>
+  <g class="mono" font-size="8.5" font-weight="700" text-anchor="end"><text x="890" y="96.5" fill="#840132" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7733;0.79;0.9733;0.99;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>IMPROVE</text><text x="890" y="126.5" fill="#5b6b7d" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7933;0.81;0.9733;0.99;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>NO CHANGE</text></g>
   <circle cx="840" cy="176" r="32" fill="none" stroke="#b8c4cf" stroke-dasharray="2 5" class="spin"/>
   <path d="M840 152 L864 176 L840 200 L816 176 Z" fill="#ffffff" stroke="#9aa8b6" stroke-width="1.4"/>
   <text x="840" y="179" class="mono" font-size="8" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#9aa8b6" opacity="1"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.41;0.44;0.95;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>VOTE</text>
   <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1467;0.1633;0.3067;0.3233;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
-    <path d="M840 152 L864 176 L840 200 L816 176 Z" fill="#0f8b8d" fill-opacity="0.12" stroke="#0f8b8d" stroke-width="1.8"/>
-    <text x="840" y="179" class="mono" font-size="8" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#0f8b8d">AGREE</text>
+    <path d="M840 152 L864 176 L840 200 L816 176 Z" fill="#840132" fill-opacity="0.12" stroke="#840132" stroke-width="1.8"/>
+    <text x="840" y="179" class="mono" font-size="8" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#840132">AGREE</text>
   </g>
   <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.48;0.4967;0.64;0.6567;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
     <path d="M840 152 L864 176 L840 200 L816 176 Z" fill="#5b6b7d" fill-opacity="0.12" stroke="#5b6b7d" stroke-width="1.8"/>
     <text x="840" y="179" class="mono" font-size="8" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#5b6b7d">AGREE</text>
   </g>
   <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.8133;0.83;0.9733;0.99;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
-    <path d="M840 152 L864 176 L840 200 L816 176 Z" fill="#d98a1f" fill-opacity="0.12" stroke="#d98a1f" stroke-width="1.8"/>
-    <text x="840" y="179" class="mono" font-size="8" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#d98a1f">SPLIT</text>
+    <path d="M840 152 L864 176 L840 200 L816 176 Z" fill="#c97a96" fill-opacity="0.12" stroke="#c97a96" stroke-width="1.8"/>
+    <text x="840" y="179" class="mono" font-size="8" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#c97a96">SPLIT</text>
   </g>
-  <circle cx="840" cy="176" r="24" fill="none" stroke-width="1.5" opacity="0" stroke="#0f8b8d">
-    <animate attributeName="stroke" values="#0f8b8d;#5b6b7d;#d98a1f" keyTimes="0;0.3333;0.6667" dur="15s" calcMode="discrete" repeatCount="indefinite"/>
+  <circle cx="840" cy="176" r="24" fill="none" stroke-width="1.5" opacity="0" stroke="#840132">
+    <animate attributeName="stroke" values="#840132;#5b6b7d;#c97a96" keyTimes="0;0.3333;0.6667" dur="15s" calcMode="discrete" repeatCount="indefinite"/>
     <animate attributeName="r" values="24;24;42;42" keyTimes="0;0.44;0.58;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
     <animate attributeName="opacity" values="0;0;0.7;0;0" keyTimes="0;0.43;0.44;0.58;1" dur="5s" repeatCount="indefinite"/>
   </circle>
   <g>
     <animateTransform attributeName="transform" type="translate" values="0 8;0 8;0 -2;0 0;0 0" keyTimes="0;0.5;0.56;0.62;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
     <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1667;0.1833;0.3067;0.3233;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
-      <rect x="804" y="212" width="72" height="22" rx="11" fill="#0f8b8d"/>
+      <rect x="804" y="212" width="72" height="22" rx="11" fill="#840132"/>
       <text x="840" y="226.5" class="mono" font-size="9" font-weight="700" letter-spacing="1.5" text-anchor="middle" fill="#ffffff">ACCEPT</text>
     </g>
     <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5;0.5167;0.64;0.6567;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
-      <rect x="804" y="212" width="72" height="22" rx="11" fill="#0f8b8d"/>
+      <rect x="804" y="212" width="72" height="22" rx="11" fill="#840132"/>
       <text x="840" y="226.5" class="mono" font-size="9" font-weight="700" letter-spacing="1.5" text-anchor="middle" fill="#ffffff">ACCEPT</text>
     </g>
     <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.8333;0.85;0.9733;0.99;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
-      <rect x="804" y="212" width="72" height="22" rx="11" fill="#d98a1f"/>
+      <rect x="804" y="212" width="72" height="22" rx="11" fill="#c97a96"/>
       <text x="840" y="226.5" class="mono" font-size="9" font-weight="700" letter-spacing="1.5" text-anchor="middle" fill="#ffffff">DEFER</text>
     </g>
   </g>
@@ -264,12 +264,12 @@
   <circle cx="966" cy="175" r="4" fill="#3d4b5c"/>
   <text x="1004" y="140" class="mono" font-size="8" letter-spacing="1" text-anchor="middle" fill="#9aa8b6" opacity="1"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.54;0.59;0.95;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>AWAITING GATE…</text>
   <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1733;0.19;0.3067;0.3233;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
-    <path d="M966 175 L1046 123" pathLength="1" fill="none" stroke="#0f8b8d" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1">
+    <path d="M966 175 L1046 123" pathLength="1" fill="none" stroke="#840132" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1">
       <animate attributeName="stroke-dashoffset" values="1;1;0;0;1;1" keyTimes="0;0.1733;0.2333;0.3233;0.3267;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
     </path>
-    <circle cx="1046" cy="123" r="0" fill="#0f8b8d"><animate attributeName="r" values="0;0;5.5;4;4" keyTimes="0;0.2267;0.24;0.25;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></circle>
-    <path d="M1052 123 H1056 V175 H1052" fill="none" stroke="#0f8b8d" stroke-width="1"/>
-    <text x="1050" y="160" class="mono" font-size="9" font-weight="700" text-anchor="end" fill="#0f8b8d">−0.40</text>
+    <circle cx="1046" cy="123" r="0" fill="#840132"><animate attributeName="r" values="0;0;5.5;4;4" keyTimes="0;0.2267;0.24;0.25;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></circle>
+    <path d="M1052 123 H1056 V175 H1052" fill="none" stroke="#840132" stroke-width="1"/>
+    <text x="1050" y="160" class="mono" font-size="9" font-weight="700" text-anchor="end" fill="#840132">−0.40</text>
   </g>
   <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5067;0.5233;0.64;0.6567;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
     <path d="M966 175 L1046 175" pathLength="1" fill="none" stroke="#5b6b7d" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1">
@@ -279,14 +279,14 @@
     <text x="1006" y="166" class="mono" font-size="8.5" text-anchor="middle" fill="#5b6b7d">= baseline</text>
   </g>
   <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.84;0.8567;0.9733;0.99;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
-    <rect x="1038" y="112" width="16" height="68" rx="3" fill="#d98a1f" fill-opacity="0.15" stroke="#d98a1f" stroke-opacity="0.5" stroke-dasharray="2 2">
+    <rect x="1038" y="112" width="16" height="68" rx="3" fill="#c97a96" fill-opacity="0.15" stroke="#c97a96" stroke-opacity="0.5" stroke-dasharray="2 2">
       <animate attributeName="fill-opacity" values="0.08;0.25;0.08" keyTimes="0;0.5;1" dur="1.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"/>
     </rect>
-    <path d="M966 175 L1040 150" fill="none" stroke="#d98a1f" stroke-width="2" stroke-dasharray="4 3"/>
-    <text x="1046" y="151" class="sans" font-size="14" font-weight="700" text-anchor="middle" fill="#d98a1f">?</text>
+    <path d="M966 175 L1040 150" fill="none" stroke="#c97a96" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="1046" y="151" class="sans" font-size="14" font-weight="700" text-anchor="middle" fill="#c97a96">?</text>
   </g>
   <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2;0.2167;0.3067;0.3233;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
-    <text x="948" y="248" class="sans" font-size="17" font-weight="700" fill="#0f8b8d">0.70 → 0.30</text>
+    <text x="948" y="248" class="sans" font-size="17" font-weight="700" fill="#840132">0.70 → 0.30</text>
     <text x="948" y="263" class="mono" font-size="8.5" letter-spacing="1" fill="#6b7a8c">Δ −0.40 · IMPROVED</text>
   </g>
   <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5333;0.55;0.64;0.6567;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
@@ -294,30 +294,30 @@
     <text x="948" y="263" class="mono" font-size="8.5" letter-spacing="1" fill="#6b7a8c">NO CHANGE · = BASELINE</text>
   </g>
   <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.8667;0.8833;0.9733;0.99;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
-    <text x="948" y="248" class="sans" font-size="17" font-weight="700" fill="#d98a1f">DEFERRED</text>
+    <text x="948" y="248" class="sans" font-size="17" font-weight="700" fill="#c97a96">DEFERRED</text>
     <text x="948" y="263" class="mono" font-size="8.5" letter-spacing="1" fill="#6b7a8c">UNCERTAIN → CLINICIAN</text>
   </g>
-  <text x="1082" y="74" class="mono" font-size="8" letter-spacing="1" fill="#c0405e">AMBLYOPIC EYE</text>
+  <text x="1082" y="74" class="mono" font-size="8" letter-spacing="1" fill="#a8325e">AMBLYOPIC EYE</text>
   <rect x="1082" y="84" width="78" height="130" rx="6" fill="#ffffff" stroke="#d5dce3"/>
   <g filter="url(#letterBlur)" class="sans" font-weight="700" text-anchor="middle" fill="#1f2a37">
     <text x="1121" y="118" font-size="26" letter-spacing="4.3">E</text><text x="1121" y="146" font-size="16" letter-spacing="2.7">F P</text><text x="1121" y="168" font-size="12" letter-spacing="2.0">T O Z</text><text x="1121" y="186" font-size="9" letter-spacing="1.5">L P E D</text><text x="1121" y="202" font-size="7" letter-spacing="1.2">P E C F D</text>
   </g>
-  <rect x="1082" y="84" width="78" height="130" rx="6" fill="none" stroke="#0f8b8d" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.24;0.2567;0.3067;0.3233;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect>
+  <rect x="1082" y="84" width="78" height="130" rx="6" fill="none" stroke="#840132" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.24;0.2567;0.3067;0.3233;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/></rect>
   <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.8333;0.85;0.9733;0.99;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>
-    <rect x="1082" y="84" width="78" height="130" rx="6" fill="none" stroke="#d98a1f" stroke-width="2"/>
-    <circle cx="1152" cy="90" r="11" fill="#d98a1f"/>
+    <rect x="1082" y="84" width="78" height="130" rx="6" fill="none" stroke="#c97a96" stroke-width="2"/>
+    <circle cx="1152" cy="90" r="11" fill="#c97a96"/>
     <circle cx="1152" cy="86.5" r="3" fill="#ffffff"/>
     <path d="M1146.5 97 a5.5 5 0 0 1 11 0 Z" fill="#ffffff"/>
   </g>
 
   <!-- ============ CASE INDICATOR ============ -->
   <text x="492" y="282" class="mono" font-size="9" letter-spacing="1" fill="#6b7a8c">ILLUSTRATIVE CASE</text>
-  <text x="612" y="282" class="sans" font-size="11.5" font-weight="600" fill="#0f8b8d" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0033;0.02;0.3167;0.3333;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>A · improves with patching</text>
+  <text x="612" y="282" class="sans" font-size="11.5" font-weight="600" fill="#840132" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0033;0.02;0.3167;0.3333;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>A · improves with patching</text>
   <text x="612" y="282" class="sans" font-size="11.5" font-weight="600" fill="#5b6b7d" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3367;0.3533;0.65;0.6667;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>B · no change — equals baseline</text>
-  <text x="612" y="282" class="sans" font-size="11.5" font-weight="600" fill="#d98a1f" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.67;0.6867;0.9833;1;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>C · uncertain — deferred to clinician</text>
-  <rect x="860" y="276" width="90" height="3" rx="1.5" fill="#e6ebf0"/><rect x="860" y="276" width="0" height="3" rx="1.5" fill="#0f8b8d"><animate attributeName="width" values="0;0;90;90" keyTimes="0;0;0.3333;1" dur="15s" repeatCount="indefinite"/></rect>
+  <text x="612" y="282" class="sans" font-size="11.5" font-weight="600" fill="#c97a96" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.67;0.6867;0.9833;1;1" dur="15s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"/>C · uncertain — deferred to clinician</text>
+  <rect x="860" y="276" width="90" height="3" rx="1.5" fill="#e6ebf0"/><rect x="860" y="276" width="0" height="3" rx="1.5" fill="#840132"><animate attributeName="width" values="0;0;90;90" keyTimes="0;0;0.3333;1" dur="15s" repeatCount="indefinite"/></rect>
   <rect x="960" y="276" width="90" height="3" rx="1.5" fill="#e6ebf0"/><rect x="960" y="276" width="0" height="3" rx="1.5" fill="#5b6b7d"><animate attributeName="width" values="0;0;90;90" keyTimes="0;0.3333;0.6667;1" dur="15s" repeatCount="indefinite"/></rect>
-  <rect x="1060" y="276" width="90" height="3" rx="1.5" fill="#e6ebf0"/><rect x="1060" y="276" width="0" height="3" rx="1.5" fill="#d98a1f"><animate attributeName="width" values="0;0;90;90" keyTimes="0;0.6667;1;1" dur="15s" repeatCount="indefinite"/></rect>
+  <rect x="1060" y="276" width="90" height="3" rx="1.5" fill="#e6ebf0"/><rect x="1060" y="276" width="0" height="3" rx="1.5" fill="#c97a96"><animate attributeName="width" values="0;0;90;90" keyTimes="0;0.6667;1;1" dur="15s" repeatCount="indefinite"/></rect>
 
   <!-- ============ FOOTER ============ -->
   <line x1="48" y1="296" x2="1160" y2="296" stroke="#d5dce3"/>
