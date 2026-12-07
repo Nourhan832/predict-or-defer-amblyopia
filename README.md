@@ -21,9 +21,52 @@ It contains **aggregate results and figures only**:
 - ❌ no source code
 - ❌ no trained models
 - ❌ no patient-level records, identifiers or per-patient predictions
-- ✅ summary tables (CSV), per-fold aggregates, and the manuscript figures
+- ✅ summary tables (CSV), per-fold aggregates, and figures for the 255-patient revision
 
-Every number reported in the manuscript can be checked against the CSV files below.
+Every result shown in this README can be checked against the CSV files below.
+
+### Analysis code vs interactive demo
+
+These are two separate things, and only the second is publicly runnable:
+
+| | Analysis pipeline (255-patient revision) | Interactive demo (Hugging Face) |
+|---|---|---|
+| What it is | The scripts that built the cohort and folds, fitted RF and the comparators, scored GPT, selected the gate cutoffs on inner folds, and ran the risk–coverage, bootstrap and regression analyses | A web interface that shows how the predict-or-defer framework works on one patient at a time |
+| Where it is | **Not public.** It needs the restricted AUBMC records, and fitted models were not saved | <https://huggingface.co/spaces/justtwhateverrrrr/amblyopia-hybrid-agent-web> |
+| Models | Refit inside each of the 5 outer folds of the 255-patient cohort | **Earlier models from before the revision.** They were not refit on the 255-patient cohort |
+| Source of the results here | **Yes.** Every CSV and figure in this repository was produced by this pipeline | **No.** The demo's outputs are illustrative and are not the cross-validated results reported here |
+
+### What reviewers can reproduce with these files
+
+With only the files in this repository, a reviewer can:
+
+- **Check every figure in this README** against the CSV tables, to full floating-point precision.
+- **Check the fold-level consistency** of the gates: per-fold acceptance and accuracy
+  (`5_reporting/gate_results_by_outer_fold.csv`), the inner-fold cutoffs chosen for each outer
+  fold (`2_hybrid_gates/inner_selected_cutoffs.csv`), and the confusion matrices that include
+  deferred patients.
+- **Redraw the risk–coverage curves** from `3_risk_coverage/risk_coverage_points.csv`. These are
+  the cumulative accepted-count, coverage and error-rate points for each method and setting.
+  Reviewers can also recompute area-under-curve summaries from them.
+- **Check the regression benchmark** per fold (`6_single_regressor_benchmark/per_fold_metrics.csv`),
+  including the training and routing counts behind each fold.
+- **Inspect the uncertainty estimates**: the paired-bootstrap intervals for accuracy and MAE
+  differences, and the AURC bootstrap intervals.
+
+These files do **not** allow a reviewer to:
+
+- refit any model;
+- re-run GPT;
+- regenerate individual predictions;
+- recompute bootstrap intervals from scratch, which requires patient-level outputs.
+
+Those steps need the restricted clinical data (see *Data and code availability*).
+
+*Note on the regression numbers.* The single-RF regressor values come from the supplementary
+benchmark run (`6_single_regressor_benchmark/`). An official point-estimate run, kept
+internally, used the same folds, accepted patients and routes. Its aggregate MAE and RMSE agree
+with the values shown here to within 10⁻¹⁶ logMAR, which is floating-point rounding. They are
+the same results, not two independent runs.
 
 ---
 
@@ -169,10 +212,13 @@ results/
 ## Data and code availability
 
 The underlying clinical records come from AUBMC and cannot be shared publicly because of
-patient-privacy and institutional restrictions. For the same reason, this repository
-contains no source code, trained models, prompts with patient content, or patient-level
-outputs. Every file here is an aggregate (cohort-, setting-, gate- or fold-level)
-summary.
+patient-privacy and institutional restrictions. The analysis code is not included in this
+repository, because it is tied to those records.
+
+This repository also contains no trained models, prompts with patient content, or
+patient-level outputs. Every file here is an aggregate summary at the cohort, setting,
+gate or fold level. `risk_coverage_points.csv` holds only cumulative counts and rates,
+with no patient identifiers.
 
 Reviewers who need further detail can request it through the journal's editorial office.
 
@@ -180,6 +226,10 @@ Reviewers who need further detail can request it through the journal's editorial
 
 A demonstration interface for the framework is hosted on Hugging Face Spaces:
 <https://huggingface.co/spaces/justtwhateverrrrr/amblyopia-hybrid-agent-web>
+
+The demo runs **earlier models from before the revision**. They were not refit on the
+255-patient cohort. Its outputs show how the framework behaves, but they are not the
+cross-validated results reported in this repository.
 
 ## Credits
 
