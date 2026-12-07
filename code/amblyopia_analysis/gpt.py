@@ -50,9 +50,11 @@ Output format (ONE LINE):
 label=<improved/no_change>; prob=<number>; reasoning=<short sentence>
 """.strip()
 
-# Equivalent re-implementation of the study's reply parser: a reply is valid
-# only if it contains "label=<improved|no_change>; prob=<number>" (case-
-# insensitive). The stated probability is ignored; only the label is used.
+# This parser is more permissive than the surviving study parser: it permits
+# spaces around '=', signed numbers and an omitted reasoning field, and stops
+# after the numeric prefix. Both use a case-insensitive search, not a full-line
+# match. See tests/test_gpt_examples.py and code/README.md for synthetic format
+# comparisons. The stated probability is ignored; only the label is used.
 LABEL_RE = re.compile(r"label\s*=\s*(improved|no_change)\s*;\s*prob\s*=\s*[-+]?\d*\.?\d+", re.I)
 
 TARGET_MARKER = "Now classify this patient:"
@@ -182,12 +184,26 @@ def submit(prompt: str, allow_network: bool = False, timeout: float = 120.0) -> 
         return output_text(json.loads(reply.read().decode("utf-8")))
 
 
+class IncompleteVotesError(RuntimeError):
+    """The requested valid-vote count was not reached; no prediction is emitted."""
+
+    def __init__(self, valid_votes: int, required_votes: int, attempts=None):
+        self.valid_votes = valid_votes
+        self.required_votes = required_votes
+        self.attempts = attempts
+        detail = f" after {attempts} attempts" if attempts is not None else ""
+        super().__init__(f"Incomplete GPT votes: received {valid_votes}/{required_votes} valid votes"
+                         f"{detail}; no prediction emitted. Stop and review before retrying.")
+
+
 def collect_votes(prompts, ask, n_votes: int = N_VOTES, max_attempts: int = MAX_ATTEMPTS) -> list[str]:
     """Ask until ``n_votes`` valid labels are collected or ``max_attempts`` is reached.
 
     ``prompts`` is a sequence of per-vote prompts; ``ask`` maps a prompt to a
     reply string (``submit`` or a simulator). Invalid replies are retried with
-    the same prompt.
+    the same prompt. Raises IncompleteVotesError rather than returning a partial
+    vote list when attempts or prompts are exhausted. Exceptions from ``ask``
+    propagate without automatic retries (a transport outcome may be uncertain).
     """
     labels, attempts = [], 0
     for prompt in prompts:
@@ -199,23 +215,33 @@ def collect_votes(prompts, ask, n_votes: int = N_VOTES, max_attempts: int = MAX_
                 break
         if len(labels) == n_votes or attempts >= max_attempts:
             break
+    if len(labels) != n_votes:
+        raise IncompleteVotesError(len(labels), n_votes, attempts)
     return labels
 
 
 def aggregate(labels) -> dict:
-    """Laplace-smoothed vote share. p = (improved + 1) / (n + 2)."""
+    """Prediction from exactly five valid votes, with symmetric integer confidence."""
     n = len(labels)
-    if n == 0:
-        return {"ok": False, "p_improved": 0.5, "yhat": 0, "n_votes": 0,
-                "improved_votes": 0, "non_improved_votes": 0, "conf": 0.5}
+    if n != N_VOTES:
+        raise IncompleteVotesError(n, N_VOTES)
+    if any(label not in ("improved", "no_change") for label in labels):
+        raise ValueError("votes must be parsed improved/no_change labels")
     improved = sum(lab == "improved" for lab in labels)
     p = (improved + 1) / (n + 2)
     return {"ok": True, "p_improved": p, "yhat": int(p >= 0.5), "n_votes": n,
-            "improved_votes": improved, "non_improved_votes": n - improved, "conf": max(p, 1 - p)}
+            "improved_votes": improved, "non_improved_votes": n - improved,
+            "conf": (max(improved, n - improved) + 1) / (n + 2)}
 
 
 def run_tasks(tasks: list[dict], ask, n_votes: int = N_VOTES) -> pd.DataFrame:
-    """Aggregate per-patient votes into gpt_prob / gpt_pred / gpt_conf columns."""
+    """Emit predictions only after five valid votes for every task.
+
+    A failed task raises immediately; no partial DataFrame is returned and the
+    next task is not processed. Errors contain counts, never IDs or prompts.
+    """
+    if n_votes != N_VOTES:
+        raise ValueError("predictions require exactly five valid votes per task")
     frame = pd.DataFrame(tasks)
     keys = ["kind", "outer_fold", "inner_fold", ID_COLUMN]
     rows = []

@@ -114,8 +114,9 @@ python -m unittest discover -s tests -v
 
 The tests use only synthetic data and make no network calls. They cover fold construction,
 cutoff selection and gate rules, prompt and few-shot example building, the risk–coverage and
-AURC calculations (including the bootstrap), and a smoke run of the whole demo (120 patients,
-10 bootstrap replicates). On a recent laptop the full suite (77 tests) took about 45 seconds,
+AURC calculations (including the bootstrap), exact mirrored vote-confidence equality,
+incomplete-vote failures, synthetic parser-format comparisons, and a smoke run of the whole demo
+(120 patients, 10 bootstrap replicates). On a recent laptop the initial suite took about 45 seconds,
 most of it in `test_run_demo_smoke.py`, and the demo with default options took about 40 seconds.
 
 ---
@@ -159,7 +160,15 @@ is set. The package never stores keys, prompts or replies. The demo and the test
 
 Each patient gets 5 valid votes (at most 15 attempts). Each vote's prompt has 3 + 3 few-shot
 examples drawn from that fold's training patients only. GPT confidence is
-(majority votes + 1) / (valid votes + 2).
+(majority votes + 1) / (valid votes + 2), computed directly from integer vote counts so
+mirrored five-vote splits have exactly equal confidence.
+
+If attempts or supplied prompts are exhausted before five valid votes are obtained,
+`IncompleteVotesError` stops prediction generation. No default label, partial prediction table,
+or silently dropped patient is returned, and the next task is not processed. `aggregate` and
+`run_tasks` require exactly five valid votes. `collect_votes` can collect another requested
+count for low-level use but still raises on incomplete collection. Transport exceptions
+propagate without automatic retry; uncertain requests require review before resubmission.
 
 ---
 
@@ -231,10 +240,30 @@ them. This package is a rewrite of those scripts, not the scripts themselves. Kn
    read or write those intermediate files.
 2. **GPT client.** The originals included resume and retry scripts for long GPT runs
    (`run_gpt_revision_full.py` and its resume variants). The package has one simple client
-   (`gpt.submit` + `gpt.collect_votes`) with no resume support.
-3. **GPT reply parser.** `gpt.parse_label` is a re-implementation intended to be equivalent. The
-   original parser was not found in the surviving GPT scripts, so equivalence has not been
-   checked against the original code.
+   (`gpt.submit` + `gpt.collect_votes`) with no resume support. Parsing retries reuse the same
+   prompt; the original retry planner refreshed the few-shot examples. Both stop on exhausted
+   votes, and transport exceptions in this package are not retried automatically.
+3. **GPT reply parser.** The original survives in
+   `run_gpt_revision_pilot.py::parse_response`, with its pattern extracted in
+   `prepare_gpt_dry_run_255.py` and saved as `parser_regex` in the run manifest. The released
+   parser is **not equivalent**. Synthetic comparisons in `tests/test_gpt_examples.py` confirm:
+
+   | Reply format (invented test strings only) | Study parser | Released parser |
+   |---|---|---|
+   | `label=improved; prob=0.8; reasoning=synthetic` | Accept | Accept |
+   | Same fields with case changes, or surrounding prose | Accept | Accept |
+   | Missing `reasoning=` field | Reject | Accept |
+   | Spaces around `label =` / `prob =` | Reject | Accept |
+   | Explicit `+` or `-` sign on the numeric probability | Reject | Accept |
+   | Numeric prefix followed by junk or scientific notation | Reject | Accept numeric prefix |
+   | Unknown label, absent probability, or wholly nonnumeric probability | Reject | Reject |
+
+   Both perform case-insensitive searches, not full-line validation, ignore the stated
+   probability when voting, and do not validate its range. For example, both accept an
+   unsigned out-of-range numeric value if the other required syntax is present. The tests
+   preserve the study regex as a source-code fixture; they need no study data, live API or
+   local study files. This format broadening can change parsing/retry counts and is not a
+   claim to reproduce the original run's exact responses.
 4. **GPT model name.** The package requests `gpt-4.1-mini`. The study used the snapshot
    `gpt-4.1-mini-2025-04-14`. The alias may point to a different snapshot when called later.
 5. **AURC difference labels.** The package labels difference rows

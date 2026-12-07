@@ -12,7 +12,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from amblyopia_analysis import gating  # noqa: E402
+from amblyopia_analysis import gating, gpt  # noqa: E402
 from amblyopia_analysis.schema import ID_COLUMN  # noqa: E402
 
 MODEL_NAMES = ("rf", "gpt", "extra_trees", "logistic_regression")
@@ -37,6 +37,21 @@ def cutoff_table(values):
 
 
 class CutoffSelectionTest(unittest.TestCase):
+    def test_mirrored_unanimous_votes_cannot_create_a_spurious_cutoff(self):
+        # Before the fix, no_change confidence was one ULP higher. A cutoff
+        # could retain only the two correct no_change predictions and falsely
+        # reach 75%, despite equal integer vote consistency for every row.
+        confidences = [gpt.aggregate([label] * 5)["conf"]
+                       for label in ["no_change", "no_change", "improved", "improved"]]
+        inner = pd.DataFrame({"y_true": [0, 0, 0, 0], "gpt_pred": [0, 0, 1, 1],
+                              "gpt_conf": confidences})
+        cutoff, fallback, search = gating.choose_cutoff(inner, "gpt")
+        self.assertEqual(cutoff, 6 / 7)
+        self.assertTrue(fallback)
+        self.assertEqual(len(search), 1)
+        self.assertEqual(int(search.iloc[0]["accepted"]), 4)
+        self.assertEqual(search.iloc[0]["accuracy"], 0.5)
+
     def _inner(self, conf, right):
         y = np.ones(len(conf), dtype=int)
         return pd.DataFrame({"y_true": y, "rf_conf": conf,

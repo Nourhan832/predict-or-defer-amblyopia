@@ -4,6 +4,7 @@ All data are invented by ``schema.synthetic_cohort`` and votes come from
 ``gpt.simulated_ask``; no patient records are read and no API is called.
 """
 import copy
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -15,6 +16,13 @@ from amblyopia_analysis.folds import build_plans  # noqa: E402
 from amblyopia_analysis.schema import ID_COLUMN, SETTINGS, synthetic_cohort  # noqa: E402
 
 LABELS = {1: "improved", 0: "no_change"}
+
+# Exact pattern saved in the study's manifest_INTERNAL.json (parser_regex),
+# extracted by prepare_gpt_dry_run_255.py; the surviving
+# run_gpt_revision_pilot.py::parse_response uses re.IGNORECASE and search.
+# Only synthetic reply strings below are used. No study files are needed.
+STUDY_LABEL_RE = re.compile(
+    r"label=(improved|no_change)\s*;\s*prob=([0-9]*\.?[0-9]+)\s*;\s*reasoning=(.*)", re.I)
 
 
 class FewShotSplitTest(unittest.TestCase):
@@ -135,32 +143,113 @@ class VoteHandlingTest(unittest.TestCase):
         self.assertIsNone(gpt.parse_label("I think it improved"))
         self.assertIsNone(gpt.parse_label(None))
 
+    def test_confirmed_formats_against_surviving_study_parser(self):
+        cases = [
+            ("label=improved; prob=0.8; reasoning=synthetic", "improved", "improved"),
+            ("LABEL=NO_CHANGE; prob=.3; reasoning=synthetic", "no_change", "no_change"),
+            ("prefix label=improved; prob=0.8; reasoning=synthetic suffix", "improved", "improved"),
+            ("label=improved; prob=0.8", None, "improved"),
+            ("label = improved; prob = 0.8; reasoning=synthetic", None, "improved"),
+            ("label=improved; prob=+0.8; reasoning=synthetic", None, "improved"),
+            ("label=no_change; prob=-0.2; reasoning=synthetic", None, "no_change"),
+            ("label=improved; prob=0.8junk; reasoning=synthetic", None, "improved"),
+            ("label=improved; prob=1e-1; reasoning=synthetic", None, "improved"),
+            ("label=improved; prob=1.8; reasoning=synthetic", "improved", "improved"),
+            ("label=other; prob=0.8; reasoning=synthetic", None, None),
+            ("label=improved; reasoning=synthetic", None, None),
+            ("label=improved; prob=unknown; reasoning=synthetic", None, None),
+        ]
+        for reply, study_expected, released_expected in cases:
+            with self.subTest(reply=reply):
+                match = STUDY_LABEL_RE.search(reply.strip())
+                study = match.group(1).lower() if match else None
+                self.assertEqual(study, study_expected)
+                self.assertEqual(gpt.parse_label(reply), released_expected)
+
     def test_aggregate_laplace_share(self):
-        empty = gpt.aggregate([])
-        self.assertFalse(empty["ok"])
-        self.assertEqual((empty["p_improved"], empty["yhat"], empty["conf"]), (0.5, 0, 0.5))
         r = gpt.aggregate(["improved"] * 3 + ["no_change"] * 2)
         self.assertAlmostEqual(r["p_improved"], 4 / 7)
         self.assertEqual(r["yhat"], 1)
         self.assertAlmostEqual(r["conf"], 4 / 7)
-        tie = gpt.aggregate(["improved", "no_change"])
-        self.assertEqual((tie["p_improved"], tie["yhat"]), (0.5, 1))
+
+    def test_confidence_exactly_equal_for_all_mirrored_five_vote_splits(self):
+        for improved in range(6):
+            with self.subTest(improved=improved):
+                labels = ["improved"] * improved + ["no_change"] * (5 - improved)
+                mirror = ["improved"] * (5 - improved) + ["no_change"] * improved
+                result, mirrored = gpt.aggregate(labels), gpt.aggregate(mirror)
+                self.assertEqual(result["conf"], mirrored["conf"])
+                self.assertEqual(result["conf"], (max(improved, 5 - improved) + 1) / 7)
+                self.assertEqual(result["yhat"], int(improved >= 3))
+
+    def test_aggregate_rejects_any_count_other_than_five(self):
+        for n in (0, 1, 2, 3, 4, 6):
+            with self.subTest(n=n), self.assertRaises(gpt.IncompleteVotesError):
+                gpt.aggregate(["improved"] * n)
+
+    def test_aggregate_rejects_unparsed_labels(self):
+        with self.assertRaises(ValueError):
+            gpt.aggregate(["improved"] * 4 + ["unparsed"])
 
     def test_collect_votes_retries_invalid_replies_and_stops_at_cap(self):
         replies = iter(["garbage", "label=improved; prob=0.6", "nope", "label=no_change; prob=0.4"])
         labels = gpt.collect_votes(["p1", "p2"], lambda _p: next(replies), n_votes=2, max_attempts=6)
         self.assertEqual(labels, ["improved", "no_change"])
-        never = gpt.collect_votes(["p1", "p2", "p3"], lambda _p: "garbage", n_votes=3, max_attempts=4)
-        self.assertEqual(never, [])
+        with self.assertRaises(gpt.IncompleteVotesError) as caught:
+            gpt.collect_votes(["p1", "p2", "p3"], lambda _p: "garbage", n_votes=3, max_attempts=4)
+        self.assertEqual((caught.exception.valid_votes, caught.exception.attempts), (0, 4))
+
+    def _tasks(self):
+        return [dict(kind="outer", outer_fold=1, inner_fold=0, Code="SYN-ONLY", vote=i,
+                     prompt=f"invented prompt {i}") for i in range(1, 6)]
+
+    def test_zero_valid_votes_fail_after_fifteen_attempts(self):
+        calls = []
+        def ask(prompt):
+            calls.append(prompt)
+            return "unparseable"
+        with self.assertRaisesRegex(gpt.IncompleteVotesError, "0/5 valid votes after 15 attempts; no prediction emitted"):
+            gpt.run_tasks(self._tasks(), ask)
+        self.assertEqual(len(calls), 15)
+
+    def test_partial_votes_fail_without_processing_next_patient(self):
+        tasks = self._tasks() + [dict(t, Code="SYN-NEXT", prompt="must not be processed") for t in self._tasks()]
+        calls = []
+        def ask(prompt):
+            calls.append(prompt)
+            return "label=improved; prob=0.8" if len(calls) == 1 else "unparseable"
+        with self.assertRaisesRegex(gpt.IncompleteVotesError, "1/5 valid votes after 15 attempts; no prediction emitted"):
+            gpt.run_tasks(tasks, ask)
+        self.assertEqual(len(calls), 15)
+        self.assertNotIn("must not be processed", calls)
+
+    def test_retry_recovery_emits_only_a_complete_five_vote_prediction(self):
+        replies = iter(["unparseable", "label=improved; prob=0.8", "unparseable",
+                        "label=no_change; prob=0.2", "label=improved; prob=0.8",
+                        "label=improved; prob=0.8", "label=no_change; prob=0.2"])
+        calls = []
+        def ask(prompt):
+            calls.append(prompt)
+            return next(replies)
+        votes = gpt.run_tasks(self._tasks(), ask)
+        self.assertEqual(len(calls), 7)
+        self.assertEqual(len(votes), 1)
+        self.assertEqual(votes.iloc[0]["valid_votes"], 5)
+        self.assertEqual(votes.iloc[0]["improved_votes"], 3)
+        self.assertEqual(votes.iloc[0]["gpt_conf"], 4 / 7)
+
+    def test_prediction_runner_rejects_non_five_vote_configuration(self):
+        with self.assertRaisesRegex(ValueError, "exactly five"):
+            gpt.run_tasks(self._tasks(), lambda _: "unused", n_votes=3)
 
     def test_run_tasks_with_simulated_votes(self):
         table = synthetic_cohort(n=60, seed=1)
         plans = [p for p in build_plans(table) if p["kind"] == "outer"]
-        tasks = gpt.build_tasks(table, plans, "baseline_only", n_votes=3)
-        votes = gpt.run_tasks(tasks, gpt.simulated_ask(table, seed=1), n_votes=3)
+        tasks = gpt.build_tasks(table, plans, "baseline_only")
+        votes = gpt.run_tasks(tasks, gpt.simulated_ask(table, seed=1))
         self.assertEqual(len(votes), len(table))
-        self.assertTrue(votes["valid_votes"].eq(3).all())
-        self.assertTrue((votes["improved_votes"] + votes["non_improved_votes"]).eq(3).all())
+        self.assertTrue(votes["valid_votes"].eq(5).all())
+        self.assertTrue((votes["improved_votes"] + votes["non_improved_votes"]).eq(5).all())
         self.assertTrue(votes["gpt_conf"].between(0.5, 1).all())
         self.assertTrue(votes["gpt_pred"].eq((votes["gpt_prob"] >= 0.5).astype(int)).all())
 
