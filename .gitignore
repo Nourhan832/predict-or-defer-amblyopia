@@ -12,3 +12,17 @@ Thumbs.db
 desktop.ini
 _preview.html
 .claude/
+
+# Narrow exceptions for the public analysis package. Only these exact source
+# files are released; every other *.py / *.json stays ignored.
+!code/amblyopia_analysis/*.py
+!code/run_demo.py
+# Synthetic-data unit tests only (no fixtures, conftest or data files).
+!code/tests/test_*.py
+
+# Created by following code/README.md (local virtual environment and demo output).
+code/.venv/
+code/demo_output/
+code/**/*.csv
+code/**/*.png
+code/**/*.xls
