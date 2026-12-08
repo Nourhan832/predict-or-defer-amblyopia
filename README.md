@@ -227,9 +227,9 @@ Reviewers who need further detail can request it through the journal's editorial
 A demonstration interface for the framework is hosted on Hugging Face Spaces:
 <https://huggingface.co/spaces/justtwhateverrrrr/amblyopia-hybrid-agent-web>
 
-The demo runs **earlier models from before the revision**. They were not refit on the
-255-patient cohort. Its outputs show how the framework behaves, but they are not the
-cross-validated results reported in this repository.
+The Hugging Face Space provides an interactive research demonstration of the framework.
+Its outputs illustrate how the interface works. The manuscript's results were obtained
+separately through cross-validation on the revised 255-patient cohort.
 
 ## Credits
 
