@@ -33,7 +33,7 @@ These are two separate things, and only the second is publicly runnable:
 |---|---|---|
 | What it is | The scripts that built the cohort and folds, fitted RF and the comparators, scored GPT, selected the gate cutoffs on inner folds, and ran the risk–coverage, bootstrap and regression analyses | A web interface that shows how the predict-or-defer framework works on one patient at a time |
 | Where it is | **Not public.** It needs the restricted AUBMC records, and fitted models were not saved | <https://huggingface.co/spaces/justtwhateverrrrr/amblyopia-hybrid-agent-web> |
-| Models | Refit inside each of the 5 outer folds of the 255-patient cohort | **Earlier models from before the revision.** They were not refit on the 255-patient cohort |
+| Models | Refit inside each of the 5 outer folds of the 255-patient cohort | Interactive research prototype. Manuscript results were obtained separately through cross-validation on the revised 255-patient cohort. |
 | Source of the results here | **Yes.** Every CSV and figure in this repository was produced by this pipeline | **No.** The demo's outputs are illustrative and are not the cross-validated results reported here |
 
 ### What reviewers can reproduce with these files
@@ -230,6 +230,8 @@ A demonstration interface for the framework is hosted on Hugging Face Spaces:
 The Hugging Face Space provides an interactive research demonstration of the framework.
 Its outputs illustrate how the interface works. The manuscript's results were obtained
 separately through cross-validation on the revised 255-patient cohort.
+
+The demonstration is for research use only and is not intended for clinical use.
 
 ## Credits
 
